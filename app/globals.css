@@ -28,6 +28,9 @@ html {
 }
 
 body {
+  /* Entrance animations (tilted/offset cards) can poke a few px past the edge before they settle;
+     clip (not hidden) stops sideways scrolling on phones without breaking the sticky header. */
+  overflow-x: clip;
   background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);

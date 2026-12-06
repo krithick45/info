@@ -53,10 +53,18 @@ export function Nav() {
     };
   }, [open]);
 
+  // Close on every tap, so links to the current page (e.g. Home while on Home) still close the menu
+  const close = () => setOpen(false);
+
   return (
+    <>
     <header
       className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
-        scrolled ? "border-line bg-paper/90 backdrop-blur-md" : "border-transparent bg-paper"
+        open
+          ? "border-line bg-paper"
+          : scrolled
+            ? "border-line bg-paper/90 backdrop-blur-md"
+            : "border-transparent bg-paper"
       }`}
     >
       <div className="mx-auto flex h-16 max-w-[90rem] items-center justify-between px-5 sm:px-8">
@@ -97,18 +105,21 @@ export function Nav() {
           </span>
         </button>
       </div>
+    </header>
 
+      {/* Rendered outside <header>: the header's backdrop-blur would otherwise become the containing
+          block for this fixed panel and squash it to the header's height once the page is scrolled. */}
       <AnimatePresence>
         {open && (
           <motion.div
             id="mobile-menu"
-            className="fixed inset-x-0 top-16 bottom-0 overflow-y-auto bg-paper px-5 pb-10 md:hidden"
+            className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto overscroll-contain bg-paper px-5 pb-10 md:hidden"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25 }}
           >
-            <nav aria-label="Mobile" className="flex flex-col border-t border-line">
+            <nav aria-label="Mobile" className="flex flex-col border-t border-line" onClick={close}>
               <Link ref={firstLink} href="/" className="border-b border-line py-4 text-2xl font-semibold tracking-tight">
                 Home
               </Link>
@@ -139,6 +150,6 @@ export function Nav() {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }
