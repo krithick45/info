@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+/* Design tokens — change the brand here. Contrast ratios are against the surface they sit on. */
+@theme {
+  --color-paper: #f5f4ef;      /* base surface */
+  --color-paper-2: #ecebe4;    /* raised surface */
+  --color-ink: #0a1a2a;        /* text on paper: 16:1 */
+  --color-muted: #4a5868;      /* secondary text on paper: 6.6:1 */
+  --color-line: #d6d4cb;       /* hairlines */
+  --color-accent: #0b6b57;     /* accent text/UI on paper: 5.9:1 */
+  --color-night: #0a1a2a;      /* dark panels */
+  --color-night-2: #12283d;
+  --color-fog: #e7edf2;        /* text on night: 14.9:1 */
+  --color-fog-muted: #9fb2c4;  /* secondary text on night: 8.1:1 */
+  --color-danger: #b42318;     /* error text on paper: 6.2:1 */
+  --color-mint: #7ce0c3;       /* accent on night: 11.1:1 */
+  --color-night-line: #23394f;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-mint);
+  color: var(--color-night);
+}
+
+/* Visible focus everywhere (in the base layer so components can override it) */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+  .on-night :focus-visible,
+  .on-night:focus-visible {
+    outline-color: var(--color-mint);
+  }
+}
+
+/* Fluid display type */
+.display-xl {
+  font-size: clamp(2.75rem, 8.2vw, 7.75rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  font-weight: 600;
+}
+.display-lg {
+  font-size: clamp(2.25rem, 5.4vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+.display-md {
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Subtle ledger grid behind hero areas */
+.ledger-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-night-line) 70%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-night-line) 70%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 60s linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track,
+.marquee[data-paused="true"] .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
