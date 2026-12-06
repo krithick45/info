@@ -26,6 +26,7 @@ export const site = {
   },
 
   nav: [
+    { label: "Home", href: "/" },
     { label: "Solutions", href: "/#solutions" },
     { label: "Customers", href: "/customers/" },
     { label: "About", href: "/about/" },

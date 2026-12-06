@@ -109,10 +109,12 @@ export function Nav() {
             transition={{ duration: 0.25 }}
           >
             <nav aria-label="Mobile" className="flex flex-col border-t border-line">
-              {solutions.map((s, i) => (
+              <Link ref={firstLink} href="/" className="border-b border-line py-4 text-2xl font-semibold tracking-tight">
+                Home
+              </Link>
+              {solutions.map((s) => (
                 <Link
                   key={s.slug}
-                  ref={i === 0 ? firstLink : undefined}
                   href={`/solutions/${s.slug}/`}
                   className="flex items-baseline justify-between border-b border-line py-4"
                 >
@@ -120,7 +122,7 @@ export function Nav() {
                   <span className="eyebrow text-muted">{s.index}</span>
                 </Link>
               ))}
-              {site.nav.slice(1).map((item) => (
+              {site.nav.filter((item) => item.href !== "/" && item.label !== "Solutions").map((item) => (
                 <Link key={item.href} href={item.href} className="border-b border-line py-4 text-2xl font-semibold tracking-tight">
                   {item.label}
                 </Link>
